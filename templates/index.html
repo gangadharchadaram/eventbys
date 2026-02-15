@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Elite Event Planners</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">EventsByS</div>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#packages">Packages</a>
+        <a href="#register">Book Now</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+    <div class="overlay">
+        <h1>Creating Magical Moments</h1>
+        <p>Luxury weddings, corporate events & unforgettable celebrations.</p>
+        <button onclick="window.location.href='#register'" class="btn">BOOK YOUR EVENT</button>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section">
+    <h2>Our Services</h2>
+    <div class="card-container">
+
+        <div class="card">
+            <img src="{{ url_for('static', filename='images/wedding.jpg') }}">
+            <h3>Wedding Planning</h3>
+        </div>
+
+        <div class="card">
+            <img src="{{ url_for('static', filename='images/corporate.jpeg') }}">
+            <h3>Corporate Events</h3>
+        </div>
+
+        <div class="card">
+            <img src="{{ url_for('static', filename='images/birthday.avif') }}">
+            <h3>Birthday Parties</h3>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section dark">
+    <h2>Our Projects</h2>
+    <div class="gallery">
+
+        <img src="{{ url_for('static', filename='images/project1.avif') }}">
+        <img src="{{ url_for('static', filename='images/project2.webp') }}">
+        <img src="{{ url_for('static', filename='images/project3.jpg') }}">
+        <img src="{{ url_for('static', filename='images/project4.jpg') }}">
+
+    </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages" class="section">
+    <h2>Our Packages</h2>
+    <div class="card-container">
+
+        <div class="price-card">
+            <h3>Silver</h3>
+            <p class="price">₹50,000</p>
+            <p>Basic Setup</p>
+            <p>Sound System</p>
+        </div>
+
+        <div class="price-card highlight">
+            <h3>Gold</h3>
+            <p class="price">₹1,50,000</p>
+            <p>Premium Decor</p>
+            <p>DJ & Lighting</p>
+        </div>
+
+        <div class="price-card">
+            <h3>Platinum</h3>
+            <p class="price">₹3,00,000</p>
+            <p>Luxury Experience</p>
+            <p>Live Entertainment</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- REGISTRATION -->
+<section id="register" class="section dark">
+    <h2>Book Your Event</h2>
+    <div class="form-container">
+        <form action="/book" method="POST">
+            <input type="text" name="name" placeholder="Full Name" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="text" name="phone" placeholder="Phone" required>
+
+            <select name="event_type">
+                <option>Wedding</option>
+                <option>Corporate</option>
+                <option>Birthday</option>
+            </select>
+
+            <input type="date" name="event_date">
+            <input type="number" name="guests" placeholder="Guests">
+            <textarea name="message" placeholder="Event Details"></textarea>
+
+            <button class="btn">Submit Booking</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    © 2026 Elite Event Planners
+</footer>
+
+</body>
+</html>

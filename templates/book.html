@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Event</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Book Your Event</h2>
+    <form method="POST">
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="text" name="phone" placeholder="Phone Number" required>
+
+        <select name="event_type">
+            <option>Wedding</option>
+            <option>Corporate</option>
+            <option>Birthday</option>
+            <option>Concert</option>
+        </select>
+
+        <input type="date" name="event_date">
+        <input type="number" name="guests" placeholder="Number of Guests">
+        <textarea name="message" placeholder="Additional Message"></textarea>
+
+        <button type="submit" class="btn">Submit Booking</button>
+    </form>
+</div>
+
+</body>
+</html>
